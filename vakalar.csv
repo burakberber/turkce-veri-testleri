@@ -1,0 +1,11 @@
+id;islem;girdi;beklenen;neden
+s01;tutar;1.234,56;1234.56;Binlik ayırıcı ile ondalık ayırıcı karışabilir
+s02;tutar;-0,05;-0.05;Negatif kuruş tutarının işareti kaybolabilir
+s03;tutar;1.234;1234.00;Binlik ayırıcı ondalık nokta sanılabilir
+s04;tutar;12.34,56;HATA;Hatalı gruplama sessizce kabul edilebilir
+t01;tarih;03.04.2026;2026-04-03;Gün ve ay yer değiştirebilir
+t02;tarih;29.02.2024;2024-02-29;Geçerli artık gün reddedilebilir
+t03;tarih;29.02.2025;HATA;Geçersiz gün mart ayına taşabilir
+a01;arama;IĞDIR;ığdır;Noktasız I yanlış küçültülebilir
+a02;arama;İzmir;izmir;Küçültmede fazladan birleşen nokta kalabilir
+a03;arama;İZMİR;izmir;Ayrı kodlanmış I ve nokta aynı aramada eşleşmeyebilir
