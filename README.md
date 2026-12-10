@@ -1,27 +1,29 @@
-# Türkçe veri testleri
+# Turkish locale tests
 
-CSV içe aktarırken `1.234` kaç lira eder? Arama kutusuna `IĞDIR` yazan biri `ığdır` kaydını bulabilir mi? Bu depo tutar, tarih ve şehir adı işleyen uygulamalar için on küçük regresyon testi içerir.
+[Türkçe](./README.tr.md)
 
-## Çalıştır
+When a Turkish CSV contains `1.234` lira, does your importer read it as 1,234 lira? Can someone typing `ığdır` find a city stored as `IĞDIR`? These ten regression tests cover Turkish currency amounts, dates, and city-name searches.
 
-Node.js 22 veya üzeriyle proje klasöründe çalıştır. Paket kurulumu gerekmez.
+## Run the tests
+
+From the repository root, run the suite with Node.js 22 or later. It uses only built-in modules.
 
 ```sh
 node --test vakalar.test.mjs
 ```
 
-## Kendi projende kullan
+## Use the cases in your project
 
-Depoyu fork et ve `donustur.mjs` içindeki üç fonksiyonu kendi uygulamana bağla. Başka bir dil kullanıyorsan [test verisini](./vakalar.csv) alman yeterli. Her satır bir işleme verilen girdiyi, beklenen sonucu ve yakalamak istediğin hatayı içerir.
+Fork the repository and connect the three functions in `donustur.mjs` to your implementation. For other languages, read the [shared test cases](./vakalar.csv) directly. The UTF-8 file uses semicolons as delimiters, so decimal commas stay inside the amount field.
 
-| İşlem | Girdi | Beklenen sonuç |
+| Operation | Input | Expected output |
 | --- | --- | --- |
-| tutar | 1.234,56 | 1234.56 |
-| tarih | 03.04.2026 | 2026-04-03 |
-| arama | IĞDIR | ığdır |
+| Amount (`tutar`) | `1.234,56` | `1234.56` |
+| Date (`tarih`) | `03.04.2026` | `2026-04-03` |
+| Search key (`arama`) | `IĞDIR` | `ığdır` |
 
-Tutar testleri Türkçe biçimde yazılmış değerleri iki ondalıklı metne çevirir. Tarihler gün.ay.yıl sırasındadır. Arama anahtarları Türkçe küçük harfe çevrilir ve aksanları korur. HATA beklenen satırlarda JavaScript örneği RangeError fırlatır. Bu kuralları ürününün kabul ettiği biçimlere göre uyarlayabilirsin.
+The columns are `id`, `islem` (operation), `girdi` (input), `beklenen` (expected output), and `neden` (the bug the case catches). The amount function returns a string with two decimal places. The date function reads day, month, and year in that order. The search function uses Turkish lowercase rules and preserves accents. An expected value of `HATA` means the JavaScript implementation should throw a `RangeError`.
 
-## Bir vaka ekle
+## Contribute a case
 
-UTF-8 kodlu CSV dosyasına benzersiz kimlikli bir satır ekle. Alanları noktalı virgülle ayır ve alan içinde satır sonu veya noktalı virgül kullanma. Testi çalıştır. Pull request açıklamasında örneğin hangi kullanıcı hatasını önlediğini bir cümleyle anlat. Gerçek müşteri kayıtları yerine uydurma girdiler kullan.
+Add one row with a unique ID and a fictional input that reproduces the issue. Keep each field on one line and free of semicolons. Run the tests, then describe the user-visible bug in your pull request.
